@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses — QA Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2cbb2824fac14c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3730A3',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#231691',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#0F0069',
+        'primary-soft': '#F2EFFF',
+        'on-primary-soft': '#231691',
+        'accent': '#14B8A6',
+        'on-accent': '#00201C',
+        'accent-text': '#006B5F',
+        'accent-container': '#B4FFF1',
+        'on-accent-container': '#00201C',
+        'surface': '#FAFAF7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'surface-dark': '#111827',
+        'on-surface-dark': '#FAFAF7',
+        'on-surface': '#111827',
+        'on-surface-muted': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006B5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#B4FFF1',
+        'on-success-container': '#00201C',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-expand': '220ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Public Header -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home/Home.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">QA Academy</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-xl">
+          <a href="CourseListing.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-sm">Courses</a>
+          <a href="../home/Home.html#instructor" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-interactive ease-interactive">Instructor</a>
+          <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-interactive ease-interactive">About</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface hover:text-primary px-md py-sm rounded transition-colors duration-interactive ease-interactive">Log in</a>
+          <a href="CourseListing.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-interactive ease-interactive">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign up</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-xl py-2xl">
+      <!-- Page Title -->
+      <div class="flex flex-col gap-sm mb-xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">All QA Courses</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+          Browse structured Manual Software Testing courses, hands-on bug reporting labs, and API fundamentals.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left Filter Sidebar -->
+        <aside class="lg:col-span-3 bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col gap-lg">
+          <div class="flex items-center justify-between pb-sm border-b border-outline">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Filters</span>
+            <button type="button" class="font-label text-label-sm text-primary hover:underline">Reset all</button>
+          </div>
+
+          <!-- Category -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Category</span>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Manual Testing</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Bug Reporting &amp; Jira</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>API &amp; Postman</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Mobile App QA</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Test Management</span>
+            </label>
+          </div>
+
+          <!-- Level -->
+          <div class="flex flex-col gap-sm pt-md border-t border-outline">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Level</span>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Beginner</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Intermediate</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>All Levels</span>
+            </label>
+          </div>
+
+          <!-- Price -->
+          <div class="flex flex-col gap-sm pt-md border-t border-outline">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Price</span>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="radio" name="price" checked class="border-outline-strong text-primary focus:ring-primary">
+              <span>All prices</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="radio" name="price" class="border-outline-strong text-primary focus:ring-primary">
+              <span>Free only</span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="radio" name="price" class="border-outline-strong text-primary focus:ring-primary">
+              <span>Paid (PKR 2,500 – 5,000)</span>
+            </label>
+          </div>
+
+          <!-- Rating -->
+          <div class="flex flex-col gap-sm pt-md border-t border-outline">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rating</span>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="radio" name="rating" checked class="border-outline-strong text-primary focus:ring-primary">
+              <span class="flex items-center gap-xs">4.5 &amp; up <span class="material-symbols-outlined text-warning text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></span>
+            </label>
+            <label class="flex items-center gap-sm text-body-sm text-on-surface cursor-pointer">
+              <input type="radio" name="rating" class="border-outline-strong text-primary focus:ring-primary">
+              <span class="flex items-center gap-xs">4.0 &amp; up <span class="material-symbols-outlined text-warning text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Right Main Content: Search + Sort + 9 Course Cards + Pagination -->
+        <div class="lg:col-span-9 flex flex-col gap-xl">
+          <!-- Top Search & Sort Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-md bg-surface-card border border-outline rounded-md p-md shadow-sm">
+            <div class="relative flex-1 flex items-center min-w-[240px]">
+              <span class="material-symbols-outlined text-on-surface-muted text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search courses by topic, tool, or skill..." class="w-full pl-10 pr-md py-sm rounded border border-outline bg-surface text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <label for="sort-select" class="font-label text-label-md text-on-surface-muted">Sort by</label>
+              <select id="sort-select" class="rounded border border-outline bg-surface text-body-sm text-on-surface py-sm pl-md pr-xl focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>Most Popular</option>
+                <option>Highest Rated</option>
+                <option>Newest</option>
+                <option>Price: Low to High</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 9 Course Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Card 1 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx0LDW_1HXKc-2zXtP47G3b4gEYuIEWGZbWHNLxDZtpc3aBXAmWqCWomvphG8WIZjH-NBpiFThgWP8pyl49nEHL6LjdBm7y9I5tkhiOYRXwTxHTfWPJqAYrbdZGJd9uy82a3MMn_wdvi9GQKFb-cSJIGMkwzW_PaIbeRLEYfhXX4WfdxAVtQeDXCLEQ_EntKnbOosCcLbqb6kNiTKoZxKRPZw1F_VyydrciyHBXOUUjEVd-j5zR8-JE95l" alt="Manual QA for Beginners" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="21f6ea037f4ebf49===../../images/course_manual_qa.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Beginner</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.9 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manual QA for Beginners</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">SDLC, test case design, equivalence partitioning, and defect lifecycles.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Zainab Tariq</span>
+                    <span class="tabular-nums">18 lessons · 6h 30m</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PKR 4,500</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="../bug-practice-lab/BugReportPracticeLab.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE7fhROfPg4EW-CHhMPMZDr8hI476xZip9xNIK1-V0nqeVUXR79PwXjWGVqd8apBkYQ-l1koZJqxShKO1y8_iACsEa1ZUVi79bwmoeC57vca-WRAQ-HTCAuD4XRCc_yFGmYzyl8-0mcQD4i4kJnbmSN-TYXHqzt-rGWHPAWtkYuSQmp9B2hBZ_B43mH982_YX4tDLjnP_TxP-eI4hBTcRjILRncBktvOFUQxx9XgBbi3dvWkgh09fDWdrgqe-eKA" alt="Writing Effective Bug Reports" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="039dc387e7da8d5d===../../images/course_bug_reporting.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Beginner</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.8 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Writing Effective Bug Reports</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Steps to reproduce, severity vs priority, and Jira ticket templates.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Zainab Tariq</span>
+                    <span class="tabular-nums">8 lessons · 2h 45m</span>
+                  </div>
+                  <span class="self-start px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Free</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGbY9WnNlHeLN0ys9idYjddPftXD3WR_uYZZqg4kkbRvhSDbLeUNRt0u5A3PRFBUAa8uOGxNBk9X_W7_aOix0Y10566y6N9mr_O_OK-IFXZwQNyjZEMJOHNW939e_g-FyUz_FJCotFalzPlLTf62mvOlFecJIXX7f0lmttNs4VdCTdHm2-b73u27yT0M8SwVCPTczshBme1-i2tWox_LWsRCRwHdhZskyGQm5V-8gXrBe2weV2uioL39ckAw" alt="API and Postman Basics" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="b66a8dd2ae54c7ef===../../images/course_api_testing.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Intermediate</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.7 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">API &amp; Postman Basics for Testers</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Test REST APIs, status codes, headers, and JSON schema checks.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Saad Mehmood</span>
+                    <span class="tabular-nums">12 lessons · 4h 15m</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PKR 3,500</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjtI5DI6eujYsVPQ8_f809tjiv-8xkTtkqbTME3PbVlBIk6Ud2hXCh0eqZ9X6myaYIBywwMdDkuryrpvTfCQFx3ck18SgeevcMMybjn7AcL41eD8WQ1zYlCyRDxzCoOR2ASdCgqAsEDz4XcyGdZow2GYRdWqR_YtgiMsWl6HLmm11VJcaKzcqCPizKOfnTeYQomM9qK9KNssEksYwPgi4fPUes5HzxI74rPkWMjW4dKQMlkLaZSAubddi" alt="Mobile App Testing" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="22a7273085ad730e===../../images/course_mobile_qa.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Beginner</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.8 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mobile App QA (Android &amp; iOS)</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Network throttling, device fragmentation, and gesture edge cases.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Hira Nawaz</span>
+                    <span class="tabular-nums">10 lessons · 3h 50m</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PKR 3,000</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 5 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx0LDW_1HXKc-2zXtP47G3b4gEYuIEWGZbWHNLxDZtpc3aBXAmWqCWomvphG8WIZjH-NBpiFThgWP8pyl49nEHL6LjdBm7y9I5tkhiOYRXwTxHTfWPJqAYrbdZGJd9uy82a3MMn_wdvi9GQKFb-cSJIGMkwzW_PaIbeRLEYfhXX4WfdxAVtQeDXCLEQ_EntKnbOosCcLbqb6kNiTKoZxKRPZw1F_VyydrciyHBXOUUjEVd-j5zR8-JE95l" alt="Test Case Design Techniques" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="21f6ea037f4ebf49===../../images/course_manual_qa.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Beginner</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.9 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Test Case Design Techniques</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Decision tables, state transition diagrams, and boundary testing.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Zainab Tariq</span>
+                    <span class="tabular-nums">9 lessons · 3h 10m</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PKR 2,800</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 6 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE7fhROfPg4EW-CHhMPMZDr8hI476xZip9xNIK1-V0nqeVUXR79PwXjWGVqd8apBkYQ-l1koZJqxShKO1y8_iACsEa1ZUVi79bwmoeC57vca-WRAQ-HTCAuD4XRCc_yFGmYzyl8-0mcQD4i4kJnbmSN-TYXHqzt-rGWHPAWtkYuSQmp9B2hBZ_B43mH982_YX4tDLjnP_TxP-eI4hBTcRjILRncBktvOFUQxx9XgBbi3dvWkgh09fDWdrgqe-eKA" alt="Chrome DevTools for QA" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="039dc387e7da8d5d===../../images/course_bug_reporting.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Beginner</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.6 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Chrome DevTools for QA Engineers</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Console errors, Network tab debugging, and responsive viewports.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Saad Mehmood</span>
+                    <span class="tabular-nums">6 lessons · 1h 55m</span>
+                  </div>
+                  <span class="self-start px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Free</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 7 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGbY9WnNlHeLN0ys9idYjddPftXD3WR_uYZZqg4kkbRvhSDbLeUNRt0u5A3PRFBUAa8uOGxNBk9X_W7_aOix0Y10566y6N9mr_O_OK-IFXZwQNyjZEMJOHNW939e_g-FyUz_FJCotFalzPlLTf62mvOlFecJIXX7f0lmttNs4VdCTdHm2-b73u27yT0M8SwVCPTczshBme1-i2tWox_LWsRCRwHdhZskyGQm5V-8gXrBe2weV2uioL39ckAw" alt="SQL Queries for Testers" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="b66a8dd2ae54c7ef===../../images/course_api_testing.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Intermediate</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.8 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SQL Verification for Manual QA</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Verify database records with SELECT, JOIN, and GROUP BY checks.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Tariq Mahmood</span>
+                    <span class="tabular-nums">11 lessons · 4h 00m</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PKR 3,200</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 8 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjtI5DI6eujYsVPQ8_f809tjiv-8xkTtkqbTME3PbVlBIk6Ud2hXCh0eqZ9X6myaYIBywwMdDkuryrpvTfCQFx3ck18SgeevcMMybjn7AcL41eD8WQ1zYlCyRDxzCoOR2ASdCgqAsEDz4XcyGdZow2GYRdWqR_YtgiMsWl6HLmm11VJcaKzcqCPizKOfnTeYQomM9qK9KNssEksYwPgi4fPUes5HzxI74rPkWMjW4dKQMlkLaZSAubddi" alt="Agile Scrum QA" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="22a7273085ad730e===../../images/course_mobile_qa.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">All Levels</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.7 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agile &amp; Scrum QA Workflows</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sprint planning, daily standups, acceptance criteria, and UAT sign-off.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Hira Nawaz</span>
+                    <span class="tabular-nums">7 lessons · 2h 20m</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PKR 2,500</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 9 -->
+            <a href="../course-detail/CourseDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-interactive ease-interactive flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx0LDW_1HXKc-2zXtP47G3b4gEYuIEWGZbWHNLxDZtpc3aBXAmWqCWomvphG8WIZjH-NBpiFThgWP8pyl49nEHL6LjdBm7y9I5tkhiOYRXwTxHTfWPJqAYrbdZGJd9uy82a3MMn_wdvi9GQKFb-cSJIGMkwzW_PaIbeRLEYfhXX4WfdxAVtQeDXCLEQ_EntKnbOosCcLbqb6kNiTKoZxKRPZw1F_VyydrciyHBXOUUjEVd-j5zR8-JE95l" alt="QA Interview Prep" class="w-full h-40 object-cover border-b border-outline" data-stitch-original-src="21f6ea037f4ebf49===../../images/course_manual_qa.jpg">
+              <div class="p-md flex-1 flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">All Levels</span>
+                    <span class="text-body-sm text-on-surface-muted tabular-nums">4.9 ★</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Junior QA Interview Preparation</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">35 real interview scenarios from Pakistani software houses and remote startups.</p>
+                </div>
+                <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                  <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                    <span>Zainab Tariq</span>
+                    <span class="tabular-nums">6 lessons · 2h 05m</span>
+                  </div>
+                  <span class="self-start px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Free</span>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Course catalog pagination" class="flex items-center justify-between pt-md border-t border-outline">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Showing 1–9 of 24 courses</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" disabled class="px-md py-sm rounded border border-outline bg-surface-subtle text-on-surface-muted cursor-not-allowed font-label text-label-md">Previous</button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="w-9 h-9 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="w-9 h-9 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums">3</button>
+              <button type="button" class="px-md py-sm rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-md">Next</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Public Footer -->
+    <footer class="bg-surface-card border-t border-outline mt-2xl">
+      <div class="max-w-[1280px] mx-auto px-xl py-2xl">
+        <div class="grid grid-cols-4 gap-xl pb-2xl border-b border-outline">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">QA Academy</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Practical Manual Software Testing education for beginners across Pakistan.
+            </p>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Courses</span>
+            <a href="../course-detail/CourseDetail.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Manual QA for Beginners</a>
+            <a href="CourseListing.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Writing Effective Bug Reports</a>
+            <a href="CourseListing.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">API &amp; Postman Basics</a>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Platform</span>
+            <a href="../bug-practice-lab/BugReportPracticeLab.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Bug Report Practice Lab</a>
+            <a href="../student-dashboard/StudentDashboard.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Student Dashboard</a>
+            <a href="../lesson-player/LessonPlayer.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Free Preview Lesson</a>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Support</span>
+            <span class="font-body text-body-sm text-on-surface-muted">hello@qaacademy.pk</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Lahore · Karachi · Islamabad</span>
+          </div>
+        </div>
+        <div class="pt-lg flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026 QA Academy. All rights reserved.</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">English UI · Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual QA for Beginners — QA Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2cbb2824fac14c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3730A3',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#231691',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#0F0069',
+        'primary-soft': '#F2EFFF',
+        'on-primary-soft': '#231691',
+        'accent': '#14B8A6',
+        'on-accent': '#00201C',
+        'accent-text': '#006B5F',
+        'accent-container': '#B4FFF1',
+        'on-accent-container': '#00201C',
+        'surface': '#FAFAF7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'surface-dark': '#111827',
+        'on-surface-dark': '#FAFAF7',
+        'on-surface': '#111827',
+        'on-surface-muted': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006B5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#B4FFF1',
+        'on-success-container': '#00201C',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-expand': '220ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Public Header -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home/Home.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">QA Academy</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-xl">
+          <a href="../courses/CourseListing.html" class="font-label text-label-lg text-primary">Courses</a>
+          <a href="../home/Home.html#instructor" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-interactive ease-interactive">Instructor</a>
+          <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-interactive ease-interactive">About</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface hover:text-primary px-md py-sm rounded transition-colors duration-interactive ease-interactive">Log in</a>
+          <a href="../courses/CourseListing.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-interactive ease-interactive">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign up</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Course Hero Band -->
+      <section class="bg-surface-card border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-xl py-2xl">
+          <div class="grid grid-cols-12 gap-xl">
+            <div class="col-span-8 flex flex-col gap-md">
+              <div class="flex items-center gap-sm text-body-sm text-on-surface-muted">
+                <a href="../courses/CourseListing.html" class="hover:text-primary">Courses</a>
+                <span>/</span>
+                <span class="text-on-surface">Manual Testing</span>
+              </div>
+
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Manual QA for Beginners
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose">
+                Build job-ready manual software testing skills from scratch. Learn test case design, defect reporting, and regression cycles with practical Pakistani e-commerce examples.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-lg pt-sm text-body-sm text-on-surface">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-warning text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="font-label text-label-md tabular-nums">4.9</span>
+                  <span class="text-on-surface-muted tabular-nums">(312 reviews)</span>
+                </div>
+                <div class="flex items-center gap-xs text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                  <span class="tabular-nums">1,420 students</span>
+                </div>
+                <div class="flex items-center gap-xs text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                  <span>Instructor: <strong class="text-on-surface font-medium">Zainab Tariq</strong></span>
+                </div>
+                <div class="flex items-center gap-xs text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">update</span>
+                  <span>Last updated Nov 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Two-Column Content -->
+      <section class="max-w-[1280px] mx-auto px-xl py-2xl">
+        <div class="grid grid-cols-12 gap-xl items-start">
+
+          <!-- Left Column: Tabs + Accordion + Requirements + Who is this for -->
+          <div class="col-span-8 flex flex-col gap-2xl">
+            <!-- Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Course details" class="flex items-center gap-xl border-b border-outline">
+                <button role="tab" id="tab-overview" aria-selected="false" aria-controls="panel-overview" tabindex="-1" onclick="switchCourseTab(&#39;overview&#39;)" class="pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-interactive ease-interactive">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+                </button>
+                <button role="tab" id="tab-curriculum" aria-selected="true" aria-controls="panel-curriculum" tabindex="0" onclick="switchCourseTab(&#39;curriculum&#39;)" class="pb-md border-b-2 border-primary text-primary transition-colors duration-interactive ease-interactive">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Curriculum</span>
+                </button>
+                <button role="tab" id="tab-instructor" aria-selected="false" aria-controls="panel-instructor" tabindex="-1" onclick="switchCourseTab(&#39;instructor&#39;)" class="pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-interactive ease-interactive">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Instructor</span>
+                </button>
+                <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" onclick="switchCourseTab(&#39;reviews&#39;)" class="pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-interactive ease-interactive">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Reviews</span>
+                </button>
+              </div>
+
+              <!-- Overview Panel (hidden by default so Curriculum accordion is shown) -->
+              <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden class="pt-lg flex flex-col gap-md">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Course overview</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  This course walks you through the complete Software Testing Life Cycle (STLC) using real web applications. You will write test plans in Google Sheets, execute smoke and regression suites, and file structured bug reports ready for engineering teams.
+                </p>
+              </div>
+
+              <!-- Curriculum Panel (active by default: 8 lessons accordion) -->
+              <div role="tabpanel" id="panel-curriculum" aria-labelledby="tab-curriculum" class="pt-lg flex flex-col gap-md">
+                <div class="flex items-center justify-between">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Course curriculum</h2>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">8 lessons · 3 quizzes · 6h 30m total</span>
+                </div>
+
+                <div class="bg-surface-card border border-outline rounded-md divide-y divide-outline overflow-hidden">
+                  <!-- Lesson 1 (Expanded) -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="true" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">expand_less</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. What is Software Quality Assurance?</span>
+                      </div>
+                      <div class="flex items-center gap-md shrink-0">
+                        <span class="px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Free preview</span>
+                        <span class="text-body-sm text-on-surface-muted tabular-nums">18:40</span>
+                      </div>
+                    </button>
+                    <div class="pl-8 pt-sm flex flex-col gap-xs text-body-sm text-on-surface-muted">
+                      <p>Why companies hire QA Engineers, difference between QA and QC, and how testing fits into Agile sprints.</p>
+                    </div>
+                  </div>
+
+                  <!-- Lesson 2 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2. SDLC &amp; STLC Walkthrough</span>
+                      </div>
+                      <div class="flex items-center gap-md shrink-0">
+                        <span class="inline-flex items-center gap-xs text-label-sm text-primary">
+                          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+                          <span>Quiz</span>
+                        </span>
+                        <span class="text-body-sm text-on-surface-muted tabular-nums">24:15</span>
+                      </div>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      Requirement analysis, test planning, environment setup, execution, and test closure.
+                    </div>
+                  </div>
+
+                  <!-- Lesson 3 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">3. Writing Clear Test Cases &amp; Scenarios</span>
+                      </div>
+                      <span class="text-body-sm text-on-surface-muted tabular-nums">32:10</span>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      Preconditions, test data, expected results, and positive vs negative scenarios.
+                    </div>
+                  </div>
+
+                  <!-- Lesson 4 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">4. Boundary Value Analysis &amp; Equivalence Partitioning</span>
+                      </div>
+                      <div class="flex items-center gap-md shrink-0">
+                        <span class="inline-flex items-center gap-xs text-label-sm text-primary">
+                          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+                          <span>Quiz</span>
+                        </span>
+                        <span class="text-body-sm text-on-surface-muted tabular-nums">22:45</span>
+                      </div>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      Reduce redundant test cases while catching off-by-one input validation bugs.
+                    </div>
+                  </div>
+
+                  <!-- Lesson 5 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">5. Bug Lifecycle &amp; Severity vs Priority</span>
+                      </div>
+                      <span class="text-body-sm text-on-surface-muted tabular-nums">26:00</span>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      New, Assigned, In Progress, Fixed, Retest, and Closed states in Jira.
+                    </div>
+                  </div>
+
+                  <!-- Lesson 6 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">6. Smoke, Sanity &amp; Regression Testing</span>
+                      </div>
+                      <span class="text-body-sm text-on-surface-muted tabular-nums">28:30</span>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      Choosing what to test before a production release under tight deadlines.
+                    </div>
+                  </div>
+
+                  <!-- Lesson 7 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">7. Practice Lab: E-Commerce Signup &amp; Checkout</span>
+                      </div>
+                      <span class="text-body-sm text-on-surface-muted tabular-nums">45:00</span>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      Hands-on bug hunting inside the QA Academy Practice Lab.
+                    </div>
+                  </div>
+
+                  <!-- Lesson 8 -->
+                  <div class="p-md">
+                    <button type="button" onclick="toggleLesson(this)" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left">
+                      <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">expand_more</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">8. Final Assessment &amp; CV Portfolio Review</span>
+                      </div>
+                      <div class="flex items-center gap-md shrink-0">
+                        <span class="inline-flex items-center gap-xs text-label-sm text-primary">
+                          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+                          <span>Final Quiz</span>
+                        </span>
+                        <span class="text-body-sm text-on-surface-muted tabular-nums">30:00</span>
+                      </div>
+                    </button>
+                    <div class="hidden pl-8 pt-sm text-body-sm text-on-surface-muted">
+                      Complete the graded assessment to unlock your verified QA Academy certificate.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Instructor Panel (hidden) -->
+              <div role="tabpanel" id="panel-instructor" aria-labelledby="tab-instructor" hidden class="pt-lg">
+                <div class="bg-surface-card border border-outline rounded-md p-lg flex items-center gap-lg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ8Vy6bVIv705GNJ2kiwopAYoadz21kg89ltS4MPaygb6kmcuwbBWWSPtTvUGSGUzMrgpOabPQaqX-da1QagVumB-hlnPSaMEkOtq1kQ8s6zXXAy2YZnktfeToUBaAiFmrkjXy5fpxuUoWuRP6chpuxiHHZgvG8clXjmGW59bqPwMuOzWbUOtD7YLosSJlF_PCf4todOMfTPCsgUulMbc3oHg_uNvae0MaQE3-5ApjAQr5n62iDx6_Cq0PLw" alt="Zainab Tariq" class="w-20 h-20 rounded-full object-cover border border-outline" data-stitch-original-src="c1c78319eb6c489a===../../images/instructor_zainab.jpg">
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-title text-title-lg text-on-surface">Zainab Tariq</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">Principal QA Lead with 8+ years building manual and automated test teams in Lahore and Islamabad.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reviews Panel (hidden) -->
+              <div role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden class="pt-lg flex flex-col gap-md">
+                <div class="bg-surface-card border border-outline rounded-md p-lg">
+                  <p class="font-body text-body-md text-on-surface">&#34;Clear, structured, and directly relevant to junior QA interviews in Pakistan.&#34; — Bilal A., Lahore</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Requirements & Who is this for -->
+            <div class="grid grid-cols-2 gap-lg">
+              <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Requirements</h2>
+                <ul class="flex flex-col gap-sm text-body-md text-on-surface-muted">
+                  <li class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-1 shrink-0" aria-hidden="true">check</span>
+                    <span>A laptop or desktop computer with Chrome installed</span>
+                  </li>
+                  <li class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-1 shrink-0" aria-hidden="true">check</span>
+                    <span>Basic comfort reading and writing in English</span>
+                  </li>
+                  <li class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-1 shrink-0" aria-hidden="true">check</span>
+                    <span>No prior programming or IT experience required</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Who is this for</h2>
+                <ul class="flex flex-col gap-sm text-body-md text-on-surface-muted">
+                  <li class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-accent-text text-[18px] mt-1 shrink-0" aria-hidden="true">person_check</span>
+                    <span>Fresh CS/IT graduates preparing for QA interviews</span>
+                  </li>
+                  <li class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-accent-text text-[18px] mt-1 shrink-0" aria-hidden="true">person_check</span>
+                    <span>Career switchers from support, operations, or teaching</span>
+                  </li>
+                  <li class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-accent-text text-[18px] mt-1 shrink-0" aria-hidden="true">person_check</span>
+                    <span>Freelancers wanting to offer structured QA testing</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Enrollment Card -->
+          <aside class="col-span-4 sticky top-24">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md overflow-hidden shadow-md flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx0LDW_1HXKc-2zXtP47G3b4gEYuIEWGZbWHNLxDZtpc3aBXAmWqCWomvphG8WIZjH-NBpiFThgWP8pyl49nEHL6LjdBm7y9I5tkhiOYRXwTxHTfWPJqAYrbdZGJd9uy82a3MMn_wdvi9GQKFb-cSJIGMkwzW_PaIbeRLEYfhXX4WfdxAVtQeDXCLEQ_EntKnbOosCcLbqb6kNiTKoZxKRPZw1F_VyydrciyHBXOUUjEVd-j5zR8-JE95l" alt="Manual QA for Beginners preview" class="w-full h-48 object-cover border-b border-outline" data-stitch-original-src="21f6ea037f4ebf49===../../images/course_manual_qa.jpg">
+              <div class="p-xl flex flex-col gap-lg">
+                <div class="flex items-baseline justify-between">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">PKR 4,500</span>
+                  <span class="px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Lifetime access</span>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <a href="../lesson-player/LessonPlayer.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-interactive ease-interactive">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Enroll Now</span>
+                  </a>
+                  <a href="../lesson-player/LessonPlayer.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-subtle transition-colors duration-interactive ease-interactive">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Watch Free Preview</span>
+                  </a>
+                </div>
+
+                <div class="pt-md border-t border-outline flex flex-col gap-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">This course includes</span>
+                  <ul class="flex flex-col gap-sm text-body-sm text-on-surface-muted">
+                    <li class="flex items-center gap-sm">
+                      <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">play_lesson</span>
+                      <span>6.5 hours of on-demand HD video</span>
+                    </li>
+                    <li class="flex items-center gap-sm">
+                      <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">bug_report</span>
+                      <span>3 interactive Bug Report Practice Labs</span>
+                    </li>
+                    <li class="flex items-center gap-sm">
+                      <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">description</span>
+                      <span>Downloadable test case &amp; bug templates</span>
+                    </li>
+                    <li class="flex items-center gap-sm">
+                      <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">workspace_premium</span>
+                      <span>Verified certificate of completion</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Public Footer -->
+    <footer class="bg-surface-card border-t border-outline mt-2xl">
+      <div class="max-w-[1280px] mx-auto px-xl py-2xl">
+        <div class="grid grid-cols-4 gap-xl pb-2xl border-b border-outline">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">QA Academy</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Practical Manual Software Testing education for beginners across Pakistan.
+            </p>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Courses</span>
+            <a href="CourseDetail.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Manual QA for Beginners</a>
+            <a href="../courses/CourseListing.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Writing Effective Bug Reports</a>
+            <a href="../courses/CourseListing.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">API &amp; Postman Basics</a>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Platform</span>
+            <a href="../bug-practice-lab/BugReportPracticeLab.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Bug Report Practice Lab</a>
+            <a href="../student-dashboard/StudentDashboard.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Student Dashboard</a>
+            <a href="../lesson-player/LessonPlayer.html" class="font-body text-body-sm text-on-surface-muted hover:text-primary">Free Preview Lesson</a>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Support</span>
+            <span class="font-body text-body-sm text-on-surface-muted">hello@qaacademy.pk</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Lahore · Karachi · Islamabad</span>
+          </div>
+        </div>
+        <div class="pt-lg flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026 QA Academy. All rights reserved.</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">English UI · Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchCourseTab(tabId) {
+      var tabs = ['overview', 'curriculum', 'instructor', 'reviews'];
+      tabs.forEach(function(id) {
+        var btn = document.getElementById('tab-' + id);
+        var panel = document.getElementById('panel-' + id);
+        var active = id === tabId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        btn.className = active
+          ? 'pb-md border-b-2 border-primary text-primary transition-colors duration-interactive ease-interactive'
+          : 'pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-interactive ease-interactive';
+        if (active) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function toggleLesson(btn) {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = expanded ? 'expand_more' : 'expand_less';
+      var content = btn.nextElementSibling;
+      if (content) content.classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

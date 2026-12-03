@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — QA Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2cbb2824fac14c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3730A3',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#231691',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#0F0069',
+        'primary-soft': '#F2EFFF',
+        'on-primary-soft': '#231691',
+        'accent': '#14B8A6',
+        'on-accent': '#00201C',
+        'accent-text': '#006B5F',
+        'accent-container': '#B4FFF1',
+        'on-accent-container': '#00201C',
+        'surface': '#FAFAF7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'surface-dark': '#111827',
+        'on-surface-dark': '#FAFAF7',
+        'on-surface': '#111827',
+        'on-surface-muted': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006B5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#B4FFF1',
+        'on-success-container': '#00201C',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-expand': '220ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-surface-card border-r border-outline min-h-screen p-lg flex flex-col justify-between">
+      <div class="flex flex-col gap-xl">
+        <a href="../home/Home.html" class="flex items-center gap-sm">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">QA Academy</span>
+        </a>
+
+        <nav aria-label="Student navigation" class="flex flex-col gap-xs">
+          <a href="StudentDashboard.html" class="flex items-center gap-sm px-md py-sm rounded bg-primary-soft text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../courses/CourseListing.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span>My Courses</span>
+          </a>
+          <a href="../lesson-player/LessonPlayer.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            <span>Quizzes</span>
+          </a>
+          <a href="#certificates" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+            <span>Certificates</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+          <a href="../courses/CourseListing.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+            <span>Wishlist</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="../home/Home.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-error-container hover:text-on-error-container font-label text-label-lg transition-colors duration-interactive ease-interactive">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span>Log out</span>
+      </a>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 p-2xl max-w-[1180px] flex flex-col gap-xl">
+      <!-- Greeting Header -->
+      <header class="flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEoJV5_t4QRStaVe4eBWquoYQRQXfdIF-wXOQUIqXqKHfSQF0gYDh5vhUETFk5cXXdhiszQNkI0PRD3VLSif09-ZM-X0RhlfVAr6BDyF5MeVs5Zh6OW-PhtSnhmT_Nc875NwI_Zu-0PAzcXqn91IcnF0Uw92uVKRLVUL54L9mY1uS43AwKxMuhGwx9CvhTFN9Rl6dVF98C_j8PC-1vSse1-mEnO12UDAwtVwksTqblfCDP3kAuDIap" alt="Hamza Siddiqui" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="e029d90d89110251===../../images/student_hamza.jpg">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome back, Hamza Siddiqui</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Karachi · Cohort 14 · Manual QA Track</span>
+          </div>
+        </div>
+        <a href="../bug-practice-lab/BugReportPracticeLab.html" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-interactive ease-interactive">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+          <span>Open Practice Lab</span>
+        </a>
+      </header>
+
+      <!-- 3 Stat Cards -->
+      <section class="grid grid-cols-3 gap-lg">
+        <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex items-center gap-md">
+          <span class="w-12 h-12 rounded bg-primary-soft text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Courses enrolled</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex items-center gap-md">
+          <span class="w-12 h-12 rounded bg-accent-container text-on-accent-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">task_alt</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">14</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Lessons completed</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex items-center gap-md">
+          <span class="w-12 h-12 rounded bg-primary-soft text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">workspace_premium</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Certificate earned</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Continue Learning Card -->
+      <section class="bg-surface-card border border-outline rounded-md p-xl shadow-sm flex items-center justify-between gap-xl">
+        <div class="flex flex-col gap-sm flex-1">
+          <span class="self-start px-sm py-xs rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm">Continue learning</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Manual QA for Beginners — Lesson 4: Boundary Value Analysis</h2>
+          <div class="flex items-center gap-md pt-xs">
+            <div class="flex-1 max-w-md h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+              <div class="h-full w-[40%] bg-accent rounded-full"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">40% complete (4 of 10 lessons)</span>
+          </div>
+        </div>
+        <a href="../lesson-player/LessonPlayer.html" class="inline-flex items-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0 transition-colors duration-interactive ease-interactive">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+          <span>Resume Lesson 4</span>
+        </a>
+      </section>
+
+      <!-- My Courses Grid with Progress -->
+      <section class="flex flex-col gap-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">My courses</h2>
+        <div class="grid grid-cols-3 gap-lg">
+          <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-primary">In progress</span>
+              <h3 class="font-title text-title-md text-on-surface">Manual QA for Beginners</h3>
+              <span class="font-body text-body-sm text-on-surface-muted">Instructor: Zainab Tariq</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-label-sm text-on-surface-muted tabular-nums">
+                <span>Progress</span>
+                <span>40%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full w-[40%] bg-accent rounded-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-accent-text">Completed</span>
+              <h3 class="font-title text-title-md text-on-surface">Writing Effective Bug Reports</h3>
+              <span class="font-body text-body-sm text-on-surface-muted">Instructor: Zainab Tariq</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-label-sm text-accent-text tabular-nums">
+                <span>Completed</span>
+                <span>100%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full w-full bg-accent rounded-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">In progress</span>
+              <h3 class="font-title text-title-md text-on-surface">Chrome DevTools for QA</h3>
+              <span class="font-body text-body-sm text-on-surface-muted">Instructor: Saad Mehmood</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-label-sm text-on-surface-muted tabular-nums">
+                <span>Progress</span>
+                <span>25%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full w-[25%] bg-accent rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Quiz Results Table + Certificate Download Card -->
+      <section class="grid grid-cols-12 gap-lg items-start">
+        <div class="col-span-8 bg-surface-card border border-outline rounded-md shadow-sm overflow-hidden">
+          <div class="p-lg border-b border-outline">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recent quiz results</h2>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface text-label-sm text-on-surface-muted border-b border-outline">
+              <tr>
+                <th class="py-sm px-lg font-medium">Quiz</th>
+                <th class="py-sm px-lg font-medium">Course</th>
+                <th class="py-sm px-lg font-medium">Date</th>
+                <th class="py-sm px-lg font-medium">Score</th>
+                <th class="py-sm px-lg font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline text-body-sm">
+              <tr>
+                <td class="py-md px-lg font-medium text-on-surface">SDLC &amp; STLC Checkpoint</td>
+                <td class="py-md px-lg text-on-surface-muted">Manual QA for Beginners</td>
+                <td class="py-md px-lg text-on-surface-muted tabular-nums">28 Nov 2026</td>
+                <td class="py-md px-lg font-medium text-on-surface tabular-nums">9 / 10</td>
+                <td class="py-md px-lg"><span class="px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Passed</span></td>
+              </tr>
+              <tr>
+                <td class="py-md px-lg font-medium text-on-surface">Severity vs Priority Lab Quiz</td>
+                <td class="py-md px-lg text-on-surface-muted">Writing Effective Bug Reports</td>
+                <td class="py-md px-lg text-on-surface-muted tabular-nums">21 Nov 2026</td>
+                <td class="py-md px-lg font-medium text-on-surface tabular-nums">10 / 10</td>
+                <td class="py-md px-lg"><span class="px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Passed</span></td>
+              </tr>
+              <tr>
+                <td class="py-md px-lg font-medium text-on-surface">Network Tab Basics</td>
+                <td class="py-md px-lg text-on-surface-muted">Chrome DevTools for QA</td>
+                <td class="py-md px-lg text-on-surface-muted tabular-nums">14 Nov 2026</td>
+                <td class="py-md px-lg font-medium text-on-surface tabular-nums">8 / 10</td>
+                <td class="py-md px-lg"><span class="px-sm py-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Passed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Certificate Download Card -->
+        <article id="certificates" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-4 bg-surface-card border border-outline rounded-md p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-10 h-10 rounded bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">workspace_premium</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-accent-text">Verified Certificate</span>
+              <h3 class="font-title text-title-md text-on-surface">Bug Reports Course</h3>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Issued to Hamza Siddiqui on 22 Nov 2026 · Credential ID: <span class="font-mono text-mono-sm">QAA-2026-8412</span>
+          </p>
+          <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span>Download Certificate</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+  </div>
+
+
+</body></html>

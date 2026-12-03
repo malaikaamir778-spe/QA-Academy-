@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4: Boundary Value Analysis — QA Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2cbb2824fac14c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3730A3',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#231691',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#0F0069',
+        'primary-soft': '#F2EFFF',
+        'on-primary-soft': '#231691',
+        'accent': '#14B8A6',
+        'on-accent': '#00201C',
+        'accent-text': '#006B5F',
+        'accent-container': '#B4FFF1',
+        'on-accent-container': '#00201C',
+        'surface': '#FAFAF7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'surface-dark': '#111827',
+        'on-surface-dark': '#FAFAF7',
+        'on-surface': '#111827',
+        'on-surface-muted': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006B5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#B4FFF1',
+        'on-success-container': '#00201C',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-expand': '220ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Player Bar -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-xs text-label-md text-on-surface-muted hover:text-primary px-sm py-xs rounded transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Dashboard</span>
+          </a>
+          <span class="text-outline">|</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manual QA for Beginners</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Course progress: 40%</span>
+            <div class="w-48 h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+              <div class="h-full w-[40%] bg-accent rounded-full"></div>
+            </div>
+          </div>
+          <a href="../bug-practice-lab/BugReportPracticeLab.html" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary-soft text-on-primary-soft font-label text-label-md hover:bg-primary-container transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">science</span>
+            <span>Open Practice Lab</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Player + Right Curriculum Sidebar -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-12">
+
+      <!-- Main Video & Tabs Area -->
+      <main class="col-span-8 p-xl flex flex-col justify-between gap-xl">
+        <div class="flex flex-col gap-lg">
+          <!-- Video Player Placeholder -->
+          <div class="w-full aspect-video bg-surface-dark rounded-md border border-outline overflow-hidden flex flex-col justify-between p-lg relative">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">Lesson 4 of 8</span>
+              <span class="font-mono text-mono-sm text-on-surface-dark/80 tabular-nums">1080p HD · EN</span>
+            </div>
+
+            <div class="flex items-center justify-center">
+              <button type="button" aria-label="Play lesson video" class="w-16 h-16 rounded-full bg-primary text-on-primary hover:bg-primary-hover flex items-center justify-center shadow-lg transition-colors duration-interactive ease-interactive">
+                <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <div class="w-full h-1.5 rounded-full bg-on-surface-dark/20 overflow-hidden">
+                <div class="h-full w-[62%] bg-accent rounded-full"></div>
+              </div>
+              <div class="flex items-center justify-between text-label-sm text-on-surface-dark/90">
+                <div class="flex items-center gap-md tabular-nums">
+                  <span>14:02 / 22:45</span>
+                  <span>1.0x</span>
+                </div>
+                <div class="flex items-center gap-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">subtitles</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fullscreen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson Title & Mark Complete -->
+          <div class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+            <div class="flex flex-col gap-xs">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                4. Boundary Value Analysis &amp; Equivalence Partitioning
+              </h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Module 2 · Test Design Techniques · 22m 45s</span>
+            </div>
+
+            <button type="button" id="complete-btn" onclick="markComplete(this)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-interactive ease-interactive shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark as complete</span>
+            </button>
+          </div>
+
+          <!-- Tabs: Notes, Resources, Q&A -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Lesson tools" class="flex items-center gap-xl border-b border-outline">
+              <button role="tab" id="tab-notes" aria-selected="true" aria-controls="panel-notes" tabindex="0" onclick="switchPlayerTab(&#39;notes&#39;)" class="inline-flex items-center gap-sm pb-md border-b-2 border-primary text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Notes</span>
+              </button>
+              <button role="tab" id="tab-resources" aria-selected="false" aria-controls="panel-resources" tabindex="-1" onclick="switchPlayerTab(&#39;resources&#39;)" class="inline-flex items-center gap-sm pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Resources</span>
+              </button>
+              <button role="tab" id="tab-qa" aria-selected="false" aria-controls="panel-qa" tabindex="-1" onclick="switchPlayerTab(&#39;qa&#39;)" class="inline-flex items-center gap-sm pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Q&amp;A</span>
+              </button>
+            </div>
+
+            <!-- Notes Panel -->
+            <div role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" class="pt-lg flex flex-col gap-md">
+              <div class="bg-surface-card border border-outline rounded-md p-md flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">08:14</span>
+                  <p class="font-body text-body-md text-on-surface">For an age field accepting 18–60, test boundaries: 17, 18, 19 and 59, 60, 61.</p>
+                </div>
+                <button type="button" aria-label="Delete note" class="text-on-surface-muted hover:text-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="flex gap-sm">
+                <input type="text" placeholder="Add a timestamped note at 14:02..." class="flex-1 rounded border border-outline bg-surface-card px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" class="px-lg py-sm rounded bg-surface-card border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md">Save note</button>
+              </div>
+            </div>
+
+            <!-- Resources Panel (hidden) -->
+            <div role="tabpanel" id="panel-resources" aria-labelledby="tab-resources" hidden class="pt-lg flex flex-col gap-sm">
+              <div class="bg-surface-card border border-outline rounded-md p-md flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface">BVA_Test_Case_Template.xlsx</span>
+                <span class="font-label text-label-md text-primary">240 KB</span>
+              </div>
+            </div>
+
+            <!-- Q&A Panel (hidden) -->
+            <div role="tabpanel" id="panel-qa" aria-labelledby="tab-qa" hidden class="pt-lg flex flex-col gap-sm">
+              <div class="bg-surface-card border border-outline rounded-md p-md">
+                <p class="font-title text-title-md text-on-surface">Should we always test negative numbers in BVA?</p>
+                <p class="font-body text-body-sm text-on-surface-muted mt-xs">Answered by Zainab Tariq · Yes, if the lower boundary is 0 or 1, -1 is a critical invalid partition.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Previous / Next Navigation -->
+        <div class="pt-lg border-t border-outline flex items-center justify-between">
+          <button type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+            <span>Previous lesson</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            <span>Next lesson</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Curriculum List -->
+      <aside class="col-span-4 bg-surface-card border-l border-outline p-lg min-h-screen flex flex-col gap-md">
+        <div class="flex items-center justify-between pb-md border-b border-outline">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Course content</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">3 / 8 completed</span>
+        </div>
+
+        <ul class="flex flex-col gap-sm">
+          <!-- Completed -->
+          <li class="p-md rounded border border-outline bg-surface flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-accent-text text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-sm text-on-surface">1. What is Software QA?</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">18:40</span>
+          </li>
+
+          <li class="p-md rounded border border-outline bg-surface flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-accent-text text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-sm text-on-surface">2. SDLC &amp; STLC Walkthrough</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">24:15</span>
+          </li>
+
+          <li class="p-md rounded border border-outline bg-surface flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-accent-text text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-sm text-on-surface">3. Writing Clear Test Cases</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">32:10</span>
+          </li>
+
+          <!-- Current (highlighted) -->
+          <li class="p-md rounded border-2 border-primary bg-primary-soft flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+              <span class="font-label text-label-md text-on-primary-soft">4. Boundary Value Analysis</span>
+            </div>
+            <span class="font-label text-label-sm text-primary tabular-nums">22:45</span>
+          </li>
+
+          <!-- Locked -->
+          <li class="p-md rounded border border-outline bg-surface-subtle flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">lock</span>
+              <span class="font-body text-body-sm text-on-surface-muted">5. Bug Lifecycle &amp; Severity</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">26:00</span>
+          </li>
+
+          <li class="p-md rounded border border-outline bg-surface-subtle flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">lock</span>
+              <span class="font-body text-body-sm text-on-surface-muted">6. Smoke &amp; Regression</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">28:30</span>
+          </li>
+
+          <li class="p-md rounded border border-outline bg-surface-subtle flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">lock</span>
+              <span class="font-body text-body-sm text-on-surface-muted">7. E-Commerce Practice Lab</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">45:00</span>
+          </li>
+
+          <li class="p-md rounded border border-outline bg-surface-subtle flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">lock</span>
+              <span class="font-body text-body-sm text-on-surface-muted">8. Final Assessment</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">30:00</span>
+          </li>
+        </ul>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    function switchPlayerTab(tabId) {
+      ['notes', 'resources', 'qa'].forEach(function(id) {
+        var btn = document.getElementById('tab-' + id);
+        var panel = document.getElementById('panel-' + id);
+        var active = id === tabId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        btn.className = active
+          ? 'inline-flex items-center gap-sm pb-md border-b-2 border-primary text-primary'
+          : 'inline-flex items-center gap-sm pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface';
+        if (active) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function markComplete(btn) {
+      btn.classList.remove('bg-primary', 'hover:bg-primary-hover', 'text-on-primary');
+      btn.classList.add('bg-success', 'text-on-success');
+      btn.querySelector('span[data-design-text-token]').textContent = 'Completed';
+    }
+  </script>
+
+
+</body></html>

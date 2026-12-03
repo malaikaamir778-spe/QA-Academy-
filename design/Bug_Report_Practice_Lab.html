@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Report Practice Lab — QA Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2cbb2824fac14c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3730A3',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#231691',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#0F0069',
+        'primary-soft': '#F2EFFF',
+        'on-primary-soft': '#231691',
+        'accent': '#14B8A6',
+        'on-accent': '#00201C',
+        'accent-text': '#006B5F',
+        'accent-container': '#B4FFF1',
+        'on-accent-container': '#00201C',
+        'surface': '#FAFAF7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'surface-dark': '#111827',
+        'on-surface-dark': '#FAFAF7',
+        'on-surface': '#111827',
+        'on-surface-muted': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006B5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#B4FFF1',
+        'on-success-container': '#00201C',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-expand': '220ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Lab Top Bar with Timer & 3 Bugs Hidden Counter -->
+    <header class="bg-surface-card border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="../lesson-player/LessonPlayer.html" class="inline-flex items-center gap-xs text-label-md text-on-surface-muted hover:text-primary px-sm py-xs rounded transition-colors duration-interactive ease-interactive">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Lesson</span>
+          </a>
+          <span class="text-outline">|</span>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Practice Lab 2: E-Commerce Signup Form</h1>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface border border-outline">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">timer</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">08:42</span>
+          </div>
+
+          <span id="bugs-counter" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bug_report</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3 bugs hidden</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Two-Column Practice Workspace -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-md lg:px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Left Side: Fake Buggy Signup Form Under Test -->
+      <section class="lg:col-span-6 flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Application under test (Staging v1.4)</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted">staging.shoppk.example</span>
+        </div>
+
+        <!-- Simulated Browser Frame -->
+        <div class="bg-surface-card border border-outline rounded-md shadow-sm overflow-hidden">
+          <div class="bg-surface-subtle border-b border-outline px-md py-sm flex items-center gap-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+            <span class="ml-sm px-md py-xs rounded bg-surface-card border border-outline font-mono text-mono-sm text-on-surface-muted flex-1">https://staging.shoppk.pk/signup</span>
+          </div>
+
+          <!-- Buggy Signup Form -->
+          <div class="p-2xl flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-headline-sm text-on-surface">Create your ShopPK account</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Inspect every field carefully to spot 3 hidden functional and UI defects.</p>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label class="font-label text-label-md text-on-surface">Full name</label>
+                <input type="text" value="Ayesha Khan" class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface">
+              </div>
+
+              <!-- BUG 1: Invalid email accepted as valid -->
+              <div class="flex flex-col gap-xs">
+                <label class="font-label text-label-md text-on-surface">Email address</label>
+                <input type="text" value="ayesha-at-gmail" class="w-full rounded border border-success bg-surface px-md py-sm text-body-md text-on-surface">
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-accent-text">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Valid email address</span>
+                </span>
+              </div>
+
+              <!-- BUG 2: Password rendered in plain text (unmasked) -->
+              <div class="flex flex-col gap-xs">
+                <label class="font-label text-label-md text-on-surface">Password</label>
+                <input type="text" value="Lahore@2026" class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface">
+                <span class="font-body text-body-sm text-on-surface-muted">Must be at least 8 characters</span>
+              </div>
+
+              <label class="flex items-center gap-sm text-body-sm text-on-surface">
+                <input type="checkbox" checked class="rounded border-outline-strong text-primary">
+                <span>I agree to the Terms &amp; Conditions</span>
+              </label>
+
+              <!-- BUG 3: Misspelled button label & broken alignment -->
+              <div class="pt-sm flex justify-end">
+                <button type="button" class="px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg -mr-8">
+                  Crate Acount
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Side: Bug Report Submission Form -->
+      <section class="lg:col-span-6 bg-surface-card border border-outline rounded-md p-xl shadow-sm flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs pb-md border-b border-outline">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">File a Bug Report</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Document one defect you found in the staging signup form on the left.</p>
+        </div>
+
+        <form id="bug-report-form" onsubmit="submitBugReport(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bug title</span>
+            <input type="text" required placeholder="e.g., Password field displays characters in plain text instead of masked dots" class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Steps to reproduce</span>
+            <textarea rows="3" required placeholder="1. Open staging signup page
+2. Click Password field
+3. Type &#39;Lahore@2026&#39;" class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Expected result</span>
+              <textarea rows="2" required placeholder="Characters should be masked as dots." class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Actual result</span>
+              <textarea rows="2" required placeholder="Password is visible in plain text." class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md items-start">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Severity</span>
+              <select class="w-full rounded border border-outline bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>High — Security / Core Flow</option>
+                <option>Critical — Blocker</option>
+                <option>Medium — Functional Issue</option>
+                <option>Low — Visual / Typo</option>
+              </select>
+            </label>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Screenshot</span>
+              <label class="flex items-center justify-center gap-sm px-md py-sm rounded border border-dashed border-outline-strong bg-surface hover:bg-surface-subtle cursor-pointer text-body-sm text-on-surface-muted">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span>Upload PNG or JPG</span>
+                <input type="file" accept="image/*" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <div id="submit-feedback" class="hidden p-md rounded bg-accent-container text-on-accent-container font-body text-body-sm">
+            Bug report logged! 2 bugs remaining in this lab.
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-interactive ease-interactive mt-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Bug Report</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function submitBugReport(e) {
+      e.preventDefault();
+      document.getElementById('submit-feedback').classList.remove('hidden');
+      document.getElementById('bugs-counter').querySelector('span[data-design-text-token]').textContent = '2 bugs hidden';
+    }
+  </script>
+
+
+</body></html>

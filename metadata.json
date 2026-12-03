@@ -1,0 +1,6 @@
+{
+  "name": "QA Academy",
+  "description": "Learn Manual Software Testing step by step with structured courses, interactive bug report practice labs, and verified certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
